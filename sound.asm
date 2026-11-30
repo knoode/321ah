@@ -12,18 +12,12 @@ SNDRV_PCM_IOCTL_DRAIN equ 0x4144
 wav_marker equ 0x61746164
 
 ; File flags
-;O_RDONLY equ 0o
 O_WRONLY equ 1o
-;O_RDWR equ 2o
-;O_NONBLOCK equ 4000o
-;O_DIRECTORY equ 0200000o
-;AT_FDCWD equ -100
 
 
 section .bss
     dev_fd resd 1
     hw_params resb 608
-;    dents_buf resb 1024
 
 
 section .rodata
@@ -33,95 +27,8 @@ wav_data:
 
     
 section .text
-;    global get_dev_pcm
     extern dev_pcm
     global play_sound
-
-;get_dev_pcm:
-;    push rbp
-;    mov rbp, rsp
-;
-;    ; open() "/dev/snd"
-;    mov rax, SYS_OPEN
-;    mov rdi, dev_snd
-;    mov rsi, O_RDONLY
-;    mov rdx, O_DIRECTORY
-;    syscall
-;
-;    test rax, rax
-;    js .open_error
-;    mov r12, rax  ; r12 = fd of /dev/snd
-;
-;.getdents_loop:
-;    mov rax, SYS_GETDENTS64
-;    mov rdi, r12
-;    mov rsi, dents_buf
-;    mov rdx, 1024
-;    syscall
-;
-;    cmp rax, 0
-;    jle .end_dents
-;
-;    mov r11, rax  ; r11 = nread
-;    xor rsi, rsi  ; bpos
-;
-;.dirent_loop:
-;    cmp rsi, r11
-;    jge .getdents_loop
-;
-;    lea r10, [dents_buf + rsi]  ; r10 = linux_dirent64*
-;    mov edx, dword [r10 + 19]   ; edx = r10->d_name
-;
-;    cmp edx, "pcmC"
-;    je .check_pcm
-;
-;.next_rec:
-;    add si, word [r10 + 16]  ; d->d_reclen
-;    jmp .dirent_loop
-;
-;.check_pcm:
-;    push rsi
-;    push r11
-;
-;    mov rax, SYS_FCHDIR
-;    mov rdi, r12
-;    syscall
-;
-;    ; TODO: Handle error
-;    
-;    mov rax, SYS_OPEN
-;    lea rdi, [r10 + 19]
-;    mov rsi, O_RDWR | O_NONBLOCK
-;    xor rdx, rdx
-;    syscall
-;
-;    test rax, rax
-;    js .error_check_pcm
-;    mov r11, rax
-;
-;
-;
-;    pop r11
-;    pop rsi
-;    jmp .next_rec
-;
-;.end_dents:
-;    mov rax, 2
-;    pop rbp
-;    ret
-;
-;.open_error:
-;    mov rax, 67
-;    pop rbp
-;    ret
-;
-;.error_check_pcm:
-;    mov rax, 69
-;    pop r11
-;    pop rsi
-;    pop rbp
-;    ret
-
 
 ; play_sound(int fd)
 ; RDI => fd

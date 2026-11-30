@@ -1,8 +1,6 @@
 ; syscall.inc
 
 SYS_OPEN equ 2
-SYS_GETDENTS64 equ 217
-SYS_FCHDIR equ 81
 SYS_WRITE equ 1
 SYS_CLOSE equ 3
 SYS_NANOSLEEP equ 35
