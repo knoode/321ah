@@ -1,6 +1,10 @@
 ; util.asm
 
-%include "const.inc"
+%include "syscall.inc"
+
+
+; digit_to_code()
+ZERO_ASCII equ 48     ; '0'
 
 
 section .text
